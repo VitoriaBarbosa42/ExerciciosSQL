@@ -1,0 +1,108 @@
+Que ótima iniciativa! A prática é o melhor caminho para dominar o SQL, e com certeza vamos criar exercícios desafiadores e realistas.
+
+Vamos simular o cenário de uma plataforma de e-commerce (loja virtual), que é um ambiente rico em dados e que exige a aplicação de diversos conceitos de SQL que você mencionou (criação de BDs, consultas complexas, JOINs, funções agregadas, etc.).
+
+Cenário de E-commerce: Estrutura Inicial do Banco de Dados
+Para começar, você precisará criar o banco de dados e algumas tabelas. Este é o primeiro passo prático, baseado nos tópicos: "Crie seu próprio banco de dados" e "Criação de tabelas e bancos de dados com restrições nas entradas de dados" do curso.
+
+Aqui está o esquema básico que usaremos:
+
+Tabela Clientes:
+
+cliente_id (Chave Primária)
+
+nome
+
+email (Deve ser único)
+
+data_cadastro
+
+cidade
+
+Tabela Produtos:
+
+produto_id (Chave Primária)
+
+nome_produto
+
+preco (Não pode ser negativo)
+
+estoque (Não pode ser negativo)
+
+categoria (Ex: Eletrônicos, Livros, Moda)
+
+Tabela Pedidos:
+
+pedido_id (Chave Primária)
+
+cliente_id (Chave Estrangeira referenciando Clientes)
+
+data_pedido
+
+status_pedido (Ex: Pendente, Enviado, Entregue)
+
+valor_total (Calculado com base nos itens)
+
+Tabela Itens_Pedido: (Para gerenciar a relação de muitos-para-muitos entre Pedidos e Produtos)
+
+item_id (Chave Primária)
+
+pedido_id (Chave Estrangeira referenciando Pedidos)
+
+produto_id (Chave Estrangeira referenciando Produtos)
+
+quantidade (Maior que zero)
+
+preco_unitario_na_compra (O preço do produto no momento da compra)
+
+Exercício Prático 1: Configuração e Inserção de Dados (Foco: Fundamentos, Criação, Restrições)
+O objetivo é que você configure o ambiente e insira dados iniciais para as consultas futuras.
+
+Fase 1: Criação e Estrutura
+Crie o Banco de Dados com o nome que desejar (ex: ecommerce_db).
+
+Crie as 5 Tabelas (Clientes, Produtos, Pedidos, Itens_Pedido) conforme o esquema acima, definindo os tipos de dados apropriados (ex: INT, VARCHAR, DECIMAL, DATE/DATETIME).
+
+Implemente as Chaves Primárias (PRIMARY KEY) em todas as tabelas.
+
+Implemente as Chaves Estrangeiras (FOREIGN KEY) para garantir a integridade referencial entre as tabelas.
+
+Adicione as Restrições de Dados (CONSTRAINTS) mencionadas:
+
+email na tabela Clientes deve ser ÚNICO.
+
+preco e estoque na tabela Produtos não podem ser negativos (CHECK ou UNSIGNED INT/DECIMAL, dependendo da sua versão de MySQL/SQL).
+
+quantidade na tabela Itens_Pedido deve ser maior que 0 (CHECK ou tratamento no código de inserção).
+
+Fase 2: Inserção de Dados
+Insira dados de 5 Clientes. Garanta que um deles seja de uma cidade diferente dos outros.
+
+Insira dados de pelo menos 6 Produtos, cobrindo pelo menos 3 categorias diferentes. Certifique-se de que o estoque e o preço sejam valores razoáveis.
+
+Insira dados de 5 Pedidos.
+
+Pelo menos 3 pedidos devem ser do mesmo cliente.
+
+Pelo menos 2 pedidos devem ter o status_pedido como 'Entregue'.
+
+Pelo menos 1 pedido deve ter uma data anterior ao último mês.
+
+Insira os Itens_Pedido correspondentes aos 5 pedidos.
+
+Pelo menos 1 pedido deve ter 3 ou mais produtos diferentes.
+
+Um dos itens deve ter uma quantidade maior que 1.
+
+Desafio: O preco_unitario_na_compra deve ser o mesmo preco que o produto tinha na tabela Produtos no momento da inserção (isso simula a realidade de um e-commerce).
+
+Instruções para o Feedback
+Quando você terminar, envie-me o código SQL completo (os comandos CREATE DATABASE, CREATE TABLE, INSERT INTO) que você utilizou para configurar e popular o banco de dados.
+
+Eu farei a revisão focando em:
+
+Sintaxe Correta: Seu código MySQL está correto?
+
+Boas Práticas: Você usou tipos de dados eficientes?
+
+Implementação das Restrições: Todas as regras de negócio (UNIQUE, CHECK, Foreign Keys) foram corretamente implementadas?
