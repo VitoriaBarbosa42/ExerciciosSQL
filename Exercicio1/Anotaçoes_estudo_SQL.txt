@@ -1,0 +1,9 @@
+GENERATED AS IDENTITY é uma cláusula para criar colunas de identidade (ou auto-incremento) em bancos de dados, que geram automaticamente um valor único para cada nova linha. Para utilizar, defina a coluna como GENERATED {ALWAYS | BY DEFAULT} AS IDENTITY ao criar a tabela, especificando opcionalmente o valor inicial e o incremento. A versão ALWAYS impede a inserção manual de valores, enquanto BY DEFAULT permite que você forneça um valor, que será ignorado se não for fornecido, substituindo-o por um valor gerado pelo sistema. 
+
+GENERATED AS IDENTITY é a opção mais recomendada e moderna, pois é um padrão SQL, mais flexível e confiável que SERIAL. Embora SERIAL seja amplamente utilizado e suportado, GENERATED AS IDENTITY oferece um melhor controle sobre o gerenciamento de sequências e garante a conformidade com padrões mais recentes do que o SERIAL, introduzido antes. 
+
+Para novos projetos ou atualizações em que a versão do banco de dados permite, GENERATED AS IDENTITY é a escolha preferencial devido à sua conformidade com o padrão SQL e maior flexibilidade. SERIAL pode ser mantido em sistemas legados, mas GENERATED AS IDENTITY é a melhor prática para o futuro.
+
+Para armazenar a data atual na criação de um registro no PostgreSQL, use o tipo de dado TIMESTAMP WITH TIME ZONE (ou TIMESTAMPTZ) e a função now() como valor padrão. Se precisar apenas da data (sem a hora), utilize o tipo de dado DATE e a função CURRENT_DATE. 
+
+Para impedir o registro de decimais menores que zero no PostgreSQL, utilize a restrição CHECK na definição da coluna, garantindo que o valor seja maior ou igual a zero. Você pode adicionar essa restrição ao criar a tabela ou ao modificar uma tabela existente, utilizando a seguinte sintaxe: ALTER TABLE nome_tabela ADD CONSTRAINT nome_restricao CHECK (nome_coluna >= 0);
